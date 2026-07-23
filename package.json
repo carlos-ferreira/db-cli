@@ -1,0 +1,12 @@
+{
+  "name": "db-cli",
+  "version": "1.0.0",
+  "description": "A database cli to be use by humans and llm agents.",
+  "license": "ISC",
+  "author": "Carlos Ferreira",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
