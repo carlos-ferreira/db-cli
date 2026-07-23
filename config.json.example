@@ -1,0 +1,21 @@
+{
+  "databases": {
+    "app": {
+      "provider": "postgres",
+      "environments": {
+        "dev": {
+          "host": "localhost",
+          "port": 5432,
+          "database": "app_dev",
+          "user": "postgres"
+        },
+        "prod": {
+          "host": "prod-db.example.com",
+          "port": 5432,
+          "database": "app_prod",
+          "user": "readonly"
+        }
+      }
+    }
+  }
+}

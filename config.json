@@ -1,0 +1,16 @@
+{
+  "databases": {
+    "pagila": {
+      "provider": "postgres",
+      "environments": {
+        "dev": {
+          "host": "localhost",
+          "port": 5432,
+          "database": "pagila",
+          "user": "postgres",
+          "password": "postgres"
+        }
+      }
+    }
+  }
+}

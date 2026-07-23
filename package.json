@@ -4,12 +4,21 @@
   "description": "A database cli to be use by humans and llm agents.",
   "license": "ISC",
   "author": "Carlos Ferreira",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
+    "start": "node dist/index.js",
+    "build": "npx tsc",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/pg": "^8.20.0",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "mysql2": "^3.23.1",
+    "pg": "^8.22.0"
   }
 }

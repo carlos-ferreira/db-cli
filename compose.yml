@@ -1,0 +1,23 @@
+services:
+  postgres:
+    build:
+      context: .
+      args:
+        PAGILA_REF: master
+    container_name: db-cli-pagila
+    environment:
+      POSTGRES_DB: pagila
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pagila-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pagila"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pagila-data:
