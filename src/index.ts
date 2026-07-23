@@ -22,17 +22,6 @@ async function main() {
     .argument("<sql>", "SQL query")
     .option("-e, --env <environment>", "environment", "dev")
     .action(async (database: string, sql: string, options: QueryOptions) => {
-      console.log({
-        database,
-        environment: options.env,
-        sql,
-      });
-
-      console.log({
-        provider: config.databases[database].provider,
-        config: config.databases[database].environments[options.env],
-      });
-
       DatabaseFactory.createDatabase(config.databases[database].provider, config.databases[database].environments[options.env])
         .query(sql)
         .then((result) => {

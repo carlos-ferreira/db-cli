@@ -18,12 +18,14 @@ export class PostgresDatabase implements DatabaseClient {
             port: this.config.port,
             database: this.config.database,
             user: this.config.user,
-            password:this.config.password,
+            password: this.config.password,
         });
 
         try {
             await client.connect();
-            return await client.query(sql, params);
+            const result = await client.query(sql, params);
+            console.log(`${result.rowCount ?? 0} row(s)`);
+            return result.rows;
         } finally {
             await client.end();
         }
